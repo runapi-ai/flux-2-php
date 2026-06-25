@@ -1,0 +1,49 @@
+{
+  "name": "runapi-ai/flux-2",
+  "description": "RunAPI Flux 2 Composer package for PHP applications",
+  "type": "library",
+  "license": "Apache-2.0",
+  "authors": [
+    {
+      "name": "RunAPI",
+      "email": "contact@runapi.ai"
+    }
+  ],
+  "require": {
+    "php": ">=8.2",
+    "runapi-ai/core": "^0.1"
+  },
+  "autoload": {
+    "psr-4": {
+      "RunApi\\Flux2\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "RunApi\\Flux2\\Tests\\": "tests/"
+    }
+  },
+  "extra": {
+    "branch-alias": {
+      "dev-main": "0.1.x-dev"
+    }
+  },
+  "minimum-stability": "stable",
+  "homepage": "https://runapi.ai/models/flux-2",
+  "support": {
+    "source": "https://github.com/runapi-ai/flux-2-php",
+    "docs": "https://runapi.ai/docs#sdk-flux-2",
+    "issues": "https://github.com/runapi-ai/flux-2-php/issues"
+  },
+  "keywords": [
+    "runapi",
+    "runapi-ai",
+    "php",
+    "composer",
+    "sdk",
+    "api",
+    "packagist",
+    "flux-2",
+    "flux-2-api"
+  ]
+}
