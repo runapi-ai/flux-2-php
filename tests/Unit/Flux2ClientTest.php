@@ -13,6 +13,7 @@ use RunApi\Flux2\Flux2Client;
 use RunApi\Flux2\Models\CompletedImageTaskResponse;
 use RunApi\Flux2\Resources\RemixImage;
 use RunApi\Flux2\Resources\TextToImage;
+use RunApi\Flux2\Types;
 
 final class Flux2ClientTest extends TestCase
 {
@@ -111,5 +112,27 @@ final class Flux2ClientTest extends TestCase
         ]);
 
         self::assertSame('/api/v1/flux_2/remix_image', $transport->requests[0]->getUri()->getPath());
+    }
+
+    public function testMaxModelsAreExposedAndUseTheConstrainedContract(): void
+    {
+        $transport = new QueueHttpClient([
+            new Response(200, [], '{"id":"task_max"}'),
+        ]);
+        $client = new Flux2Client(new ClientOptions(apiKey: 'k', httpClient: $transport, maxRetries: 0));
+
+        $client->textToImage->create([
+            'model' => 'flux-2-max-text-to-image',
+            'prompt' => 'A precise studio product photograph',
+            'aspect_ratio' => '4:3',
+            'output_resolution' => '1k',
+            'output_count' => 1,
+        ]);
+
+        $body = json_decode((string) $transport->requests[0]->getBody(), true, flags: JSON_THROW_ON_ERROR);
+        self::assertContains('flux-2-max-text-to-image', Types::TEXT_TO_IMAGE_MODELS);
+        self::assertContains('flux-2-max-remix-image', Types::REMIX_IMAGE_MODELS);
+        self::assertSame('flux-2-max-text-to-image', $body['model']);
+        self::assertSame(1, $body['output_count']);
     }
 }

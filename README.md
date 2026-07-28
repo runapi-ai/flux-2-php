@@ -39,6 +39,10 @@ echo $result->images[0]->url . PHP_EOL;
 
 Use `create()` to submit a task and return quickly, `get()` to fetch the latest task state, and `run()` when a script should create and poll until completion. In web request handlers, prefer `create()` plus webhook or later `get()` polling so a worker is not held open.
 
+## Flux 2 Max
+
+Use `flux-2-max-text-to-image` or `flux-2-max-remix-image` for the highest-quality tier. Max requires a concrete `aspect_ratio`, supports `output_resolution` of `1k` and `output_count` of `1` only, and accepts exactly one public HTTP(S) source image for remix.
+
 Returned file URLs are temporary. Download and store generated files in your own durable storage within the retention window.
 
 All SDK exceptions inherit from `RunApi\Core\Errors\RunApiException`, including validation, authentication, rate limit, task failure, and task timeout errors.

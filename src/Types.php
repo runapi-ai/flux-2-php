@@ -10,10 +10,10 @@ namespace RunApi\Flux2;
 final class Types
 {
     /** @var list<string> */
-    public const TEXT_TO_IMAGE_MODELS = ['flux-2-flex-text-to-image', 'flux-2-pro-text-to-image'];
+    public const TEXT_TO_IMAGE_MODELS = ['flux-2-flex-text-to-image', 'flux-2-max-text-to-image', 'flux-2-pro-text-to-image'];
 
     /** @var list<string> */
-    public const REMIX_IMAGE_MODELS = ['flux-2-flex-remix-image', 'flux-2-pro-remix-image'];
+    public const REMIX_IMAGE_MODELS = ['flux-2-flex-remix-image', 'flux-2-max-remix-image', 'flux-2-pro-remix-image'];
 
     private function __construct()
     {
