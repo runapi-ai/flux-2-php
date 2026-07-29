@@ -50,8 +50,8 @@ All SDK exceptions inherit from `RunApi\Core\Errors\RunApiException`, including 
 ## Links
 
 - Model page: https://runapi.ai/models/flux-2
-- SDK docs: https://runapi.ai/docs#sdk-flux-2
-- Product docs: https://runapi.ai/docs#flux-2
+- SDK docs: https://runapi.ai/docs/resources/sdks
+- Product docs: https://runapi.ai/docs/api/flux-2/text-to-image
 - Pricing and rate limits: https://runapi.ai/models/flux-2/pro-text-to-image
 - Full catalog: https://runapi.ai/models
 - GitHub repository: https://github.com/runapi-ai/flux-2-php
