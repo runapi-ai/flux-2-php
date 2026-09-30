@@ -3,7 +3,15 @@
 [![Packagist](https://img.shields.io/packagist/v/runapi-ai/flux-2)](https://packagist.org/packages/runapi-ai/flux-2)
 [![License](https://img.shields.io/github/license/runapi-ai/flux-2-php)](https://github.com/runapi-ai/flux-2-php/blob/main/LICENSE)
 
-The Flux 2 PHP SDK is the Composer package for Flux 2 on RunAPI. Use it when your PHP application needs associative-array request bodies, task status lookup, polling helpers, file helpers, and consistent RunAPI errors.
+The Flux 2 PHP SDK is the language-specific package for Flux 2
+on RunAPI. Use this package when your application needs Composer installs,
+associative-array request bodies, task status lookup, and consistent RunAPI
+errors in PHP.
+
+This README is the PHP package guide for the public `flux-2-php` split
+repository. For model details, use https://runapi.ai/models/flux-2; for API
+reference, use https://runapi.ai/docs/api/flux-2/text-to-image; for SDK docs, use
+https://runapi.ai/docs/resources/sdks.
 
 ## Install
 
@@ -22,8 +30,22 @@ use RunApi\Flux2\Flux2Client;
 
 $client = new Flux2Client(); // reads RUNAPI_API_KEY
 
+$remixImageTask = $client->remixImage->create([
+    'model' => 'flux-2-flex-remix-image',
+    'aspect_ratio' => '1:1',
+    'enable_safety_checker' => true,
+    'output_count' => 1,
+    'output_resolution' => '1k',
+    'prompt' => 'Make it golden hour',
+    'source_image_urls' => ['https://cdn.runapi.ai/public/samples/image.jpg'],
+]);
+
 $task = $client->textToImage->create([
     'model' => 'flux-2-flex-text-to-image',
+    'aspect_ratio' => '1:1',
+    'enable_safety_checker' => true,
+    'output_count' => 1,
+    'output_resolution' => '1k',
     'prompt' => 'A precise product render on white marble',
 ]);
 
@@ -31,21 +53,31 @@ $status = $client->textToImage->get($task->id);
 
 $result = $client->textToImage->run([
     'model' => 'flux-2-flex-text-to-image',
+    'aspect_ratio' => '1:1',
+    'enable_safety_checker' => true,
+    'output_count' => 1,
+    'output_resolution' => '1k',
     'prompt' => 'A serene mountain lake at dawn',
 ]);
 
 echo $result->images[0]->url . PHP_EOL;
 ```
 
-Use `create()` to submit a task and return quickly, `get()` to fetch the latest task state, and `run()` when a script should create and poll until completion. In web request handlers, prefer `create()` plus webhook or later `get()` polling so a worker is not held open.
+Use `create()` to submit a task and return quickly, `get()` to fetch the latest
+task state, and `run()` when a script should create and poll until completion.
+In web request handlers, prefer `create()` plus webhook or later `get()`
+polling so a worker is not held open.
 
-## Flux 2 Max
 
-Use `flux-2-max-text-to-image` or `flux-2-max-remix-image` for the highest-quality tier. Max requires a concrete `aspect_ratio`, supports `output_resolution` of `1k` and `output_count` of `1` only, and accepts exactly one public HTTP(S) source image for remix.
+RunAPI-generated file URLs are temporary. Download and store generated files
+in your own durable storage within the retention window; do not treat returned
+URLs as long-term assets.
 
-Returned file URLs are temporary. Download and store generated files in your own durable storage within the retention window.
+## Language notes
 
-All SDK exceptions inherit from `RunApi\Core\Errors\RunApiException`, including validation, authentication, rate limit, task failure, and task timeout errors.
+Pass request parameters as associative arrays with snake_case keys. The
+available resources are `textToImage`, `remixImage`. Keep `RUNAPI_API_KEY` in the environment
+or your secret manager; never commit API keys or callback secrets.
 
 ## Links
 

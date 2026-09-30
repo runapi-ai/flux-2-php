@@ -10,7 +10,6 @@ use RunApi\Core\RequestOptions;
 use RunApi\Core\Resources\TypedConfiguredResource;
 use RunApi\Flux2\Models\CompletedImageTaskResponse;
 use RunApi\Flux2\Models\ImageTaskResponse;
-use RunApi\Flux2\Types;
 
 /**
  * Creates text-to-image tasks using Flux 2 models.
@@ -71,10 +70,8 @@ readonly class TextToImage extends TypedConfiguredResource
         return new self(
             $http,
             '/api/v1/flux_2/text_to_image',
-            'flux-2/text-to-image',
             ImageTaskResponse::class,
             CompletedImageTaskResponse::class,
-            Types::TEXT_TO_IMAGE_MODELS,
             'text-to-image',
             ImageTaskResponse::class,
             CompletedImageTaskResponse::class,

@@ -10,7 +10,6 @@ use RunApi\Core\RequestOptions;
 use RunApi\Core\Resources\TypedConfiguredResource;
 use RunApi\Flux2\Models\CompletedImageTaskResponse;
 use RunApi\Flux2\Models\ImageTaskResponse;
-use RunApi\Flux2\Types;
 
 /**
  * Creates prompt-guided variations from source images.
@@ -73,10 +72,8 @@ readonly class RemixImage extends TypedConfiguredResource
         return new self(
             $http,
             '/api/v1/flux_2/remix_image',
-            'flux-2/remix-image',
             ImageTaskResponse::class,
             CompletedImageTaskResponse::class,
-            Types::REMIX_IMAGE_MODELS,
             'remix-image',
             ImageTaskResponse::class,
             CompletedImageTaskResponse::class,
